@@ -162,21 +162,13 @@ The dashboard includes:
 - Reporting bias and ablation results
 
 ### Running the Dashboard
-
-Clone the repository:
-
-`git clone https://github.com/apsarak26/capstone_project_CS5998.git`
-
-Navigate to the dashboard folder:
-
-`cd capstone_project_CS5998/dashboard`
-
-Install the required libraries:
-
+1. Download the dashboard ZIP file from this repository.
+2. Extract the ZIP file.
+3. Open a terminal inside the extracted folder containing app.py.
+4. Install the required libraries:
 `pip install -r requirements.txt`
 
-Start the application:
-
+5. Start the dashboard:
 `streamlit run app.py`
 
 The dashboard can then be accessed at:
