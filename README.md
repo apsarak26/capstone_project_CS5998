@@ -1,139 +1,241 @@
-# capstone_project_CS5998
-This repository created for In26-S3-CS5998 Capstone project
-
 # Explainable AI for Drug Adverse Event Prediction with a Focus on Drug Allergy and Hypersensitivity
 
-CS5998 – Capstone Project  
-Master of Data Science and Artificial Intelligence  
-University of Moratuwa
+**CS5998 – Capstone Project**
 
-## Project Overview
+- **Student:** A.S. Kularathna
+- **Student ID:** 268466E
+- **Programme:** Master of Data Science and Artificial Intelligence (MDSAI)
+- **University:** University of Moratuwa
 
-This project explores the use of Machine Learning and Explainable AI to identify hypersensitivity-related adverse drug event reports using real-world drug safety data.
+## 1. Project Overview
 
-The main aim is to investigate how drug information, patient characteristics and treatment-related information contribute to model predictions and understand the factors influencing these predictions.
+This project explores how machine learning, deep learning and explainable AI can be used to identify drug hypersensitivity-related adverse event reports.
 
-## Objectives
+The project combines information from AEOLUS and FAERS to build a complete pipeline covering data preparation, model training, evaluation and interpretation.
 
-- Identify hypersensitivity-related adverse event reports.
-- Prepare a structured dataset using AEOLUS and FAERS.
-- Investigate the contribution of different feature sets to model performance.
-- Develop and compare machine learning models.
+An interactive dashboard was also developed to present the main results and findings in an understandable way.
+
+## 2. Project Objectives
+
+- Prepare and integrate real-world drug safety data.
+- Identify reports containing selected hypersensitivity-related terms.
+- Compare machine learning and deep learning models.
+- Evaluate the contribution of different feature sets.
 - Explain model predictions using SHAP.
+- Investigate the influence of missing information and reporting bias.
+- Present the final results through an interactive dashboard.
 
-## Datasets
+## 3. Datasets
 
-Two main datasets are used in this project:
+The project uses two main data sources:
 
-- **AEOLUS:** Provides standardized drug concepts and adverse reaction information.
-- **FAERS:** Provides additional patient demographics, medication and treatment-related information.
+- **FAERS:** FDA Adverse Event Reporting System.
+- **AEOLUS:** A standardized resource containing adverse drug event data derived from FAERS.
 
-FAERS data from the first quarter of 2014 is used for the initial pilot study.
+A single-quarter pilot dataset was initially developed using 2014 Q1. The dataset was later expanded to include the first three quarters of 2014.
 
-The integrated dataset contains 251,245 reports, of which 5,326 are provisionally labelled as hypersensitivity-related.
+### Final Dataset Summary
 
-## System Architecture
+| Description | Value |
+|---|---:|
+| Total reports | 672,956 |
+| Unique drug concepts | 1,647 |
+| Hypersensitivity-related reports | 14,857 |
+| Other adverse event reports | 658,099 |
+| Positive class percentage | 2.21% |
 
-![System Architecture](System%20Architecture_%20Diagram.png)
+The target variable was created using 10 selected hypersensitivity-related terms. These labels are provisional and have not been clinically validated.
 
-## Methodology
+## 4. Project Workflow
 
-The project is divided into the following stages:
+The project follows an end-to-end workflow:
 
-1. Data exploration and identification of hypersensitivity-related reaction terms.
-2. Data cleaning, outcome labelling and primary suspect drug selection.
-3. Integration of AEOLUS and FAERS data.
-4. Exploratory data analysis.
-5. Feature selection and model preprocessing.
-6. Model training and evaluation.
-7. Model comparison and explainability analysis.
+1. Data exploration
+2. Outcome labelling
+3. Data cleaning and integration
+4. Feature preparation
+5. Model training
+6. Model evaluation and comparison
+7. SHAP-based model interpretation
+8. Reporting bias and ablation analysis
+9. Dashboard development
 
-### Feature Sets
+## 5. Experimental Feature Sets
 
-Three feature sets are used to study how additional information affects model performance.
+Three feature sets were developed to understand how additional information affects model performance.
 
 | Experiment | Features |
-| --- | --- |
+|---|---|
 | E1 – Basic | Drug concept, age and gender |
-| E2 – Extended | E1 with administration route, dose form and dose frequency |
-| E3 – Contextual | E2 with medication counts and indication information |
+| E2 – Extended | Basic features, administration route, dose form and dose frequency |
+| E3 – Contextual | Extended features, medication counts and treatment indications |
 
-### Machine Learning Models
+## 6. Models
 
-- Logistic Regression – Baseline model
-- XGBoost – Tree-based classification model
+Three classification models were implemented and compared:
 
-Class weighting is used to address class imbalance. The dataset is divided into training (70%), validation (15%) and test (15%) sets.
+- Logistic Regression
+- XGBoost
+- Multilayer Perceptron (MLP)
 
-Preprocessing transformations are fitted using only the training data to reduce the risk of data leakage.
+Class weighting was used to address the imbalance between hypersensitivity-related and other adverse event reports.
 
-## Preliminary Results
+Classification thresholds were selected using the validation dataset.
 
-XGBoost with the contextual feature set (E3) was selected based on its validation performance.
+## 7. Temporal Evaluation
 
-The initial results suggest that additional treatment and medication-related information can improve classification performance.
+The final models were trained and evaluated using a time-based split.
 
-SHAP analysis also identified the influence of missing information on model predictions, highlighting potential reporting bias in the dataset.
+| Dataset | Quarter | Reports |
+|---|---|---:|
+| Training | 2014 Q1 | 251,245 |
+| Validation | 2014 Q2 | 215,301 |
+| Testing | 2014 Q3 | 206,410 |
 
-Detailed results and visualizations are available in the model evaluation and explainability notebooks.
+The data preprocessing steps were fitted using the training dataset to reduce the risk of data leakage.
 
-## Repository Structure
+## 8. Final Model Results
 
-| Notebook | Description |
-| --- | --- |
-| `Data_exploration.ipynb` | Initial AEOLUS data exploration |
-| `Outcome_labeling.ipynb` | Hypersensitivity labelling and primary suspect drug selection |
-| `aeolus_feature_exploration.ipynb` | Exploration of additional AEOLUS features |
-| `FAERS_Preprocessing_EDA_and_AEOLUS_Integration.ipynb` | FAERS preprocessing, integration and EDA |
-| `Pilot_Model_Preprocessing.ipynb` | Feature preparation and dataset splitting |
-| `Baseline_Logistic_Regression.ipynb` | Baseline model implementation |
-| `XGBoost_Model.ipynb` | XGBoost model implementation |
-| `Model_Evaluation_and_Comparison_ipynb.ipynb` | Model evaluation and comparison |
-| `Explainable_AI_SHAP.ipynb` | Model explainability using SHAP |
+XGBoost with the contextual feature set (E3) was selected because it achieved the highest Average Precision on the validation dataset.
 
-## Technologies Used
+### Comparison on the Final Test Dataset
+
+| Model | Feature Set | ROC-AUC | Average Precision | F1-score |
+|---|---|---:|---:|---:|
+| Logistic Regression | E1 | 0.7592 | 0.1109 | 0.1992 |
+| Logistic Regression | E2 | 0.7675 | 0.1229 | 0.2137 |
+| Logistic Regression | E3 | 0.7685 | 0.1236 | 0.2282 |
+| XGBoost | E1 | 0.7487 | 0.1091 | 0.1813 |
+| XGBoost | E2 | 0.7763 | 0.1516 | 0.2472 |
+| XGBoost | E3 | **0.7807** | **0.1920** | 0.2580 |
+| MLP | E1 | 0.7583 | 0.1163 | 0.2018 |
+| MLP | E2 | 0.7600 | 0.1549 | 0.2410 |
+| MLP | E3 | 0.7634 | 0.1871 | **0.2596** |
+
+### Selected Model Performance
+
+| Metric | Value |
+|---|---:|
+| Model | XGBoost – E3 Contextual |
+| Classification threshold | 0.7996 |
+| Accuracy | 96.59% |
+| Precision | 25.46% |
+| Recall | 26.14% |
+| F1-score | 0.2580 |
+| ROC-AUC | 0.7807 |
+| Average Precision | 0.1920 |
+
+Although MLP achieved a slightly higher test F1-score, XGBoost remained the selected model based on the validation results.
+
+## 9. Explainable AI
+
+SHAP (SHapley Additive exPlanations) was used to understand which features influenced the predictions of the selected model.
+
+The analysis included:
+
+- Global feature importance
+- Grouped feature importance
+- Individual prediction explanations
+- Correct and incorrect classification examples
+
+The results showed that missing administration information, age, gender, medication counts and drug-related information influenced model predictions.
+
+## 10. Reporting Bias and Ablation Analysis
+
+Additional experiments were carried out to understand whether the model was learning from the available information or from patterns in missing information.
+
+A Logistic Regression model trained using only missing information indicators achieved an Average Precision of 0.0550 on the final test dataset, compared with the naive baseline of 0.0226.
+
+This suggests that reporting practices and missing information can influence classification performance.
+
+## 11. Interactive Dashboard
+
+A Streamlit dashboard was developed to present the project findings.
+
+The dashboard includes:
+
+- Dataset overview
+- Model performance comparison
+- Final model evaluation
+- ROC and precision-recall curves
+- SHAP explanations
+- Reporting bias and ablation results
+
+### Running the Dashboard
+
+Clone the repository:
+
+`git clone https://github.com/apsarak26/capstone_project_CS5998.git`
+
+Navigate to the dashboard folder:
+
+`cd capstone_project_CS5998/dashboard`
+
+Install the required libraries:
+
+`pip install -r requirements.txt`
+
+Start the application:
+
+`streamlit run app.py`
+
+The dashboard can then be accessed at:
+
+http://localhost:8501
+
+The dashboard uses saved results and figures and does not require model retraining.
+
+## 12. Technologies Used
 
 - Python
+- Google Colab
 - Pandas and NumPy
 - Scikit-learn
 - XGBoost
+- PyTorch
 - SHAP
-- Matplotlib
-- Google Colab
-- Google Drive
-- GitHub
+- Matplotlib and Seaborn
+- Streamlit
+- Git and GitHub
 
-## How to Run
+## 13. Limitations
 
-1. Obtain the AEOLUS and FAERS 2014 Q1 datasets.
-2. Upload the datasets to Google Drive.
-3. Open the notebooks in Google Colab.
-4. Mount Google Drive and update the file paths if required.
-5. Execute the notebooks in the order listed above.
+- Hypersensitivity labels are provisional and have not been clinically validated.
+- FAERS contains missing information and potential reporting bias.
+- The study uses historical data from the first three quarters of 2014.
+- The dataset is highly imbalanced.
+- Model predictions do not establish that a particular drug caused an adverse reaction.
 
-Large datasets, trained models and generated outputs are stored separately in Google Drive.
+The system is intended for research and academic demonstration. It is not a clinical diagnosis tool or an individual patient risk assessment system.
 
-## Limitations
+## 14. Future Improvements
 
-- The hypersensitivity labels are provisional and require further validation.
-- The dataset contains missing information, class imbalance and potential reporting bias.
-- The current implementation is limited to a single reporting quarter.
-- Reported drug-reaction associations do not establish causality.
+Future work could include:
 
-The current model classifies adverse event reports rather than predicting individual clinical allergy risk.
+- Using more recent drug safety data.
+- Clinically validating the hypersensitivity outcome definition.
+- Including additional reliable drug-related information.
+- Further investigating reporting bias.
+- Evaluating the models using independent datasets.
+- Improving model calibration and classification performance.
 
-## Future Work
+## 15. Conclusion
 
-- Extend the dataset to include additional reporting periods.
-- Refine the hypersensitivity labelling approach.
-- Explore deep learning models.
-- Improve model performance and perform further validation.
-- Investigate the influence of missing information.
+This project developed a complete AI pipeline for identifying hypersensitivity-related adverse event reports.
 
-## Project Status
+The results showed that including additional contextual information can improve classification performance. The explainability and reporting bias experiments also highlighted the importance of understanding data quality and model behaviour alongside evaluation metrics.
 
-**Milestone 2 – Completed Pilot Implementation**
+The project provides a foundation for further research into explainable AI for drug safety analysis.
 
-Data preprocessing, exploratory analysis, baseline and improved model development, model evaluation and initial explainability analysis have been completed.
+## 16. Data Sources and References
 
-Further development and validation are planned for the final submission.
+- FDA FAERS: https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html
+- AEOLUS research publication: https://doi.org/10.1038/sdata.2016.26
+- AEOLUS dataset: https://doi.org/10.5061/dryad.8q0s4
+- XGBoost: https://doi.org/10.1145/2939672.2939785
+- SHAP: https://github.com/shap/shap
+- Streamlit: https://docs.streamlit.io/
+
+## Acknowledgement
+
+This project was completed as part of the CS5998 Capstone Project under the Master of Data Science and Artificial Intelligence programme at the University of Moratuwa.
